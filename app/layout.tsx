@@ -1,5 +1,6 @@
-import type React from "react"
-import type { Metadata } from "next"
+"use client"
+
+import { useEffect, useState } from "react"
 import { Mona_Sans as FontSans } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
@@ -10,21 +11,38 @@ const fontSans = FontSans({
   variable: "--font-sans",
 })
 
-export const metadata: Metadata = {
-  title: "TaskMaster - Gestion de tâches",
-  description: "Application de gestion de tâches personnelles",
-    generator: 'v0.dev'
-}
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return (
+      <html lang="fr">
+        <body className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          fontSans.variable
+        )} />
+      </html>
+    )
+  }
+
   return (
     <html lang="fr" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body className={cn(
+        "min-h-screen bg-background font-sans antialiased",
+        fontSans.variable
+      )}>
+        <ThemeProvider
+          defaultTheme="system"
+          storageKey="taskmaster-theme"
+        >
           {children}
         </ThemeProvider>
       </body>
